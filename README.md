@@ -85,11 +85,26 @@ Users get a clear understanding of their results, less anxiety, better-prepared 
 
 ```
 CSE4104-7D-T02-MediExplain-AI/
-├── frontend/       # Next.js frontend
-├── backend/        # Express.js backend (API, auth, OCR and AI services)
-├── database/       # MongoDB schema and database design
-├── documentation/  # Proposal, SRS, System Design Document, API Design, AI Workflow
-├── diagrams/       # Architecture, ER, Use Case and Activity diagrams
+├── frontend/                           # Next.js frontend
+├── backend/                            # Express.js backend (API, auth, OCR and AI services)
+├── database/                           # MongoDB schema and database design
+├── documentation/                      # Project documentation PDFs
+│   ├── .gitkeep
+│   ├── CSE4104-7D-T02 Development Plan.pdf
+│   ├── CSE4104-7D-T02_AIWorkflow.pdf
+│   ├── CSE4104-7D-T02_APIDesign.pdf
+│   ├── CSE4104-7D-T02_Proposal.pdf
+│   ├── CSE4104-7D-T02_SRS.pdf
+│   ├── CSE4104-7D-T02_SystemDesign.pdf
+│   ├── CSE4104-7D-T02_TeamInfo.pdf
+│   └── CSE4104-7D-T02_UIDesign.pdf
+├── diagrams/                           # System diagrams and UI screens
+│   ├── ui-screens/                     # Exported UI screen images
+│   ├── .gitkeep
+│   ├── CSE4104-7D-T02_ActivityDiagram.pdf
+│   ├── CSE4104-7D-T02_ArchitectureDiagram.pdf
+│   ├── CSE4104-7D-T02_ERDiagram.pdf
+│   └── CSE4104-7D-T02_UseCaseDiagram.pdf
 └── README.md
 ```
 
