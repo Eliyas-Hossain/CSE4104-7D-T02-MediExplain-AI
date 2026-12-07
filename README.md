@@ -13,12 +13,11 @@ MediExplain AI is an AI-powered web application that helps patients understand t
 | Proposal, SRS (Week 03) | Done |
 | System design, ER schema, AI workflow, 24-endpoint REST API spec (Week 04) | Done |
 | UI/UX design, 11-screen interactive prototype, user flow, development plan (Week 05) | Done |
-| Full-stack implementation (Sprints 1 to 4, Weeks 06 to 09) | Planned |
+| Sprint 1: Express.js REST API, MongoDB Atlas schemas, JWT auth, Postman collection (Week 06) | Done |
+| Sprints 2 to 4: OCR pipeline, OpenAI integration, frontend wiring, testing (Weeks 07 to 09) | Planned |
 | Production deployment (Vercel and Render) | Planned |
 
-There is no live deployment yet. Only the interactive UI prototype exists.
-
-**Figma prototype:** [MediExplain AI UI/UX Design](https://www.figma.com/design/9S7EEjsMzF920zBy0hHyRI/MediExplain-AI---UI-UXDesign?node-id=0-1&t=qinUjOKpKqqDLZMf-1)
+**Figma prototype:** [MediExplain AI UI/UX Design](https://www.figma.com/design/9S7EEjsMzF920zBy0hHyRI/MediExplain-AI---UI-UX-Design?node-id=0-1&t=qinUjOKpKqqDLZMf-1)
 
 ## Team Information
 
@@ -131,15 +130,15 @@ The web has 11 screens with hash-based routing.
 |---|---|
 | Frontend | Next.js (React), Tailwind CSS |
 | Backend | Node.js + Express.js (REST API, authentication, file handling) |
-| Database | MongoDB (Mongoose) |
+| Database | MongoDB Atlas (Mongoose ODM) |
 | AI Integration | OpenAI API (explanations and chat) |
 | OCR | Tesseract / Google Cloud Vision |
-| Authentication | JWT, bcrypt, role-based access control |
+| Authentication | JWT, bcryptjs, role-based access control |
 | Deployment | Vercel (frontend), Render (backend), MongoDB Atlas |
 
 ## Development Roadmap
 
-- [ ] **Sprint 1 (Week 06): Core infrastructure and auth.** Express and MongoDB Atlas setup, JWT auth, Next.js routing, landing/login/register/profile views, OpenAI prompt and PII-stripping design, test dictionary seeding.
+- [x] **Sprint 1 (Week 06): Core infrastructure and auth.** Express and MongoDB Atlas setup, Mongoose schemas, JWT auth, user profile and report CRUD endpoints, Postman API collection, and database documentation.
 - [ ] **Sprint 2 (Week 07): Upload, OCR, and human review.** Encrypted upload with cascade delete, OCR engine with alias matching and confidence scoring, range comparator, `#upload` and `#review` connected to live APIs, unit normalization.
 - [ ] **Sprint 3 (Week 08): AI explanations, chat, and admin.** Analyze and chat endpoints with non-diagnostic filters, results, doctor guide and chat UI, admin endpoints and dashboard, ownership checks, rate limiting.
 - [ ] **Sprint 4 (Week 09): Testing, security audit, deployment.** Full test matrix (FR-01 to FR-29, UC-01 to UC-13), PII redaction check, deploy to Vercel and Render, user manual.
@@ -157,13 +156,19 @@ The web has 11 screens with hash-based routing.
 
 ```
 CSE4104-7D-T02-MediExplain-AI/
-├── frontend/                           # Next.js frontend
-├── backend/                            # Express.js backend (API, auth, OCR and AI services)
-├── database/                           # MongoDB schema and database design
-├── documentation/                      # Project documentation PDFs
-│   ├── .gitkeep
+├── frontend/                                   # Next.js frontend
+├── backend/                                    # Express.js backend (API, auth, Mongoose models)
+│   ├── server.js                               # Express server, MongoDB connection & REST routes
+│   ├── package.json                            # Backend dependencies & scripts
+│   └── package-lock.json                       # Locked dependency tree
+├── database/                                   # MongoDB schema and database design
+├── postman/                                    # API testing collections
+│   └── CSE4104-7D-T02_APICollection.json       # Postman v2.1 collection for Sprint 1 endpoints
+├── documentation/                              # Project documentation PDFs
 │   ├── CSE4104-7D-T02_AIWorkflow.pdf
 │   ├── CSE4104-7D-T02_APIDesign.pdf
+│   ├── CSE4104-7D-T02_BackendProgress.pdf
+│   ├── CSE4104-7D-T02_DatabaseDesign.pdf
 │   ├── CSE4104-7D-T02_DevelopmentPlan.pdf
 │   ├── CSE4104-7D-T02_Proposal.pdf
 │   ├── CSE4104-7D-T02_SRS.pdf
@@ -171,9 +176,8 @@ CSE4104-7D-T02-MediExplain-AI/
 │   ├── CSE4104-7D-T02_TeamInfo.pdf
 │   ├── CSE4104-7D-T02_UIDesign.pdf
 │   └── CSE4104-7D-T02_UserFlow.pdf
-├── diagrams/                           # System diagrams and UI screens
-│   ├── ui-screens/                     # Exported UI screen images
-│   ├── .gitkeep
+├── diagrams/                                   # System diagrams and UI screens
+│   ├── ui-screens/                             # Exported UI screen images
 │   ├── CSE4104-7D-T02_ActivityDiagram.pdf
 │   ├── CSE4104-7D-T02_ArchitectureDiagram.pdf
 │   ├── CSE4104-7D-T02_ERDiagram.pdf
@@ -183,14 +187,32 @@ CSE4104-7D-T02-MediExplain-AI/
 
 ## Getting Started
 
-Setup and run instructions will be added as development progresses. Planned backend environment variables:
+### Prerequisites
 
-```
-MONGODB_URI=
-JWT_SECRET=
-OPENAI_API_KEY=
-OPENAI_MODEL=
-```
+- Node.js (v18 or higher)
+- MongoDB Atlas cluster URI
+
+### Backend Setup & Run
+
+1. Navigate to the backend directory and install dependencies:
+   ```bash
+   cd backend
+   npm install
+   ```
+2. Create a `.env` file inside `backend/` with the following variables:
+   ```env
+   PORT=5000
+   MONGODB_URI=your_mongodb_atlas_connection_string
+   JWT_SECRET=your_jwt_secret_key
+   JWT_EXPIRES_IN=7d
+   OPENAI_API_KEY=your_openai_api_key
+   OPENAI_MODEL=gpt-4o-mini
+   ```
+3. Start the Express server:
+   ```bash
+   node server.js
+   ```
+4. Verify the server is running at `http://localhost:5000/api/health` and import `postman/CSE4104-7D-T02_APICollection.json` into Postman to test the endpoints.
 
 ---
 
