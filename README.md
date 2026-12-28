@@ -166,6 +166,7 @@ CSE4104-7D-T02-MediExplain-AI/
 │   └── CSE4104-7D-T02_APICollection.json       # Postman v2.1 collection for Sprint 1 endpoints
 ├── documentation/                              # Project documentation PDFs
 │   ├── CSE4104-7D-T02_AIWorkflow.pdf
+│   ├── CSE4104-7D-T02_FrontendProgress
 │   ├── CSE4104-7D-T02_APIDesign.pdf
 │   ├── CSE4104-7D-T02_BackendProgress.pdf
 │   ├── CSE4104-7D-T02_DatabaseDesign.pdf
